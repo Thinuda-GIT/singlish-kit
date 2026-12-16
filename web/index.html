@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>singlish-kit: type Sinhala in English letters, convert FM fonts to Unicode</title>
+    <meta
+      name="description"
+      content="Free, private Sinhala typing (Singlish to Sinhala) and FM Abhaya / DL-Manel to Unicode converter. Works offline. Nothing leaves your device."
+    />
+    <meta name="theme-color" content="#7a1f2b" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>singlish-kit</h1>
+      <p class="lead">Type Sinhala with English letters, or fix old FM / DL font text.</p>
+      <p class="privacy">
+        🔒 Everything runs in your browser. Your text never leaves this device, and the app works
+        offline.
+      </p>
+    </header>
+
+    <main>
+      <div class="modes" role="tablist" aria-label="Mode">
+        <button role="tab" data-mode="singlish" aria-selected="true">Singlish → සිංහල</button>
+        <button role="tab" data-mode="fm-abhaya" aria-selected="false">FM font → Unicode</button>
+        <button role="tab" data-mode="dl-manel" aria-selected="false">DL font → Unicode</button>
+        <button role="tab" data-mode="reverse" aria-selected="false">සිංහල → Singlish</button>
+      </div>
+
+      <div class="panes">
+        <label class="pane">
+          <span class="pane-title" id="input-label">Type here</span>
+          <textarea
+            id="input"
+            spellcheck="false"
+            autocomplete="off"
+            autofocus
+            placeholder="mama gedara yanawaa"
+          ></textarea>
+        </label>
+        <div class="pane">
+          <span class="pane-title">Result</span>
+          <output id="output" for="input" lang="si" aria-live="polite"></output>
+          <div class="actions">
+            <button id="copy" type="button">Copy</button>
+            <button id="download" type="button">Download .txt</button>
+            <button id="clear" type="button">Clear</button>
+            <span id="status" role="status"></span>
+          </div>
+        </div>
+      </div>
+
+      <details id="help" open>
+        <summary>How to type</summary>
+        <p>
+          Long vowels are doubled: <code>aa</code> ආ, <code>ii</code> ඊ, <code>uu</code> ඌ,
+          <code>ee</code> ඒ, <code>oo</code> ඕ. Capitals have their own letters: <code>T</code> ඨ,
+          <code>D</code> ඩ, <code>N</code> ණ, <code>L</code> ළ, <code>Sh</code> ෂ. Use
+          <code>z</code> for sanyaka letters (<code>zd</code> ඳ, <code>zg</code> ඟ,
+          <code>zb</code> ඹ), <code>x</code> for ං, and <code>|</code> to stop letters joining
+          (<code>n|ka</code> න්ක). Put English words between backslashes: <code>\Google\</code>.
+        </p>
+        <div id="table"></div>
+      </details>
+    </main>
+
+    <footer>
+      <a href="https://github.com/Thinuda-GIT/singlish-kit">Source on GitHub</a> · MIT license ·
+      also a library and CLI: <code>npm install singlish-kit</code>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
